@@ -256,10 +256,9 @@ static lv_fs_res_t fs_dir_read(lv_fs_drv_t * drv, void * dir_p, char * fn)
         if(res != FR_OK) return LV_FS_RES_UNKNOWN;
 
         if(fno.fattrib & AM_DIR) {
-            fn[0] = '/';
-            strcpy(&fn[1], fno.fname);
+            lv_snprintf(fn, LV_FS_MAX_FN_LENGTH, "/%s", fno.fname);
         }
-        else strcpy(fn, fno.fname);
+        else lv_snprintf(fn, LV_FS_MAX_FN_LENGTH, "%s", fno.fname);
 
     } while(strcmp(fn, "/.") == 0 || strcmp(fn, "/..") == 0);
 
@@ -287,4 +286,3 @@ static lv_fs_res_t fs_dir_close(lv_fs_drv_t * drv, void * dir_p)
 #endif
 
 #endif /*LV_USE_FS_POSIX*/
-
