@@ -137,6 +137,8 @@ lv_base_dir_t _lv_bidi_detect_base_dir(const char * txt)
 uint16_t _lv_bidi_get_logical_pos(const char * str_in, char ** bidi_txt, uint32_t len, lv_base_dir_t base_dir,
                                   uint32_t visual_pos, bool * is_rtl)
 {
+    if(is_rtl) *is_rtl = false;
+
     uint32_t pos_conv_len = get_txt_len(str_in, len);
     char * buf = lv_mem_buf_get(len + 1);
     if(buf == NULL) return (uint16_t) -1;
@@ -174,6 +176,8 @@ uint16_t _lv_bidi_get_logical_pos(const char * str_in, char ** bidi_txt, uint32_
 uint16_t _lv_bidi_get_visual_pos(const char * str_in, char ** bidi_txt, uint16_t len, lv_base_dir_t base_dir,
                                  uint32_t logical_pos, bool * is_rtl)
 {
+    if(is_rtl) *is_rtl = false;
+
     uint32_t pos_conv_len = get_txt_len(str_in, len);
     char * buf = lv_mem_buf_get(len + 1);
     if(buf == NULL) return (uint16_t) -1;
